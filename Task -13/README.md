@@ -1,21 +1,26 @@
-#  WEEK 12: Automobile Data Visualization, Performance & Pricing Trade-Offs
+#  WEEK 13: Hotel Booking Demand Understanding, Cleaning & Reservation Analytics
 
-## Project Overview
-This project focuses on analyzing automobile data using Python. It explores the relationship between vehicle performance, fuel efficiency, technical specifications, and pricing through different data visualization techniques.
+##  Project Overview
 
-The project also generates a competitive market positioning report to identify automobile industry trends and business opportunities.
+This project focuses on understanding, cleaning, and analyzing hotel booking demand using Python. It explores hotel reservation patterns, cancellation behavior, lead time, customer details, and booking-related outliers.
+
+The project applies data cleaning, feature engineering, reservation analytics, and statistical techniques to generate meaningful insights from hotel booking data.
 
 ##  Objectives
-- Analyze automobile performance and pricing.
-- Visualize horsepower vs price.
-- Study engine size and fuel efficiency.
-- Compare prices across different body styles.
-- Analyze fuel type and engine type pricing.
-- Identify correlations between technical specifications.
-- Compare automobile manufacturers based on market positioning.
-- Generate a competitive market positioning report.
+
+- Explore the hotel booking dataset.
+- Identify and handle missing values.
+- Detect and remove duplicate records.
+- Identify invalid and inconsistent values.
+- Create new features using feature engineering.
+- Analyze hotel reservation and cancellation patterns.
+- Compare cancellation rates between hotel types.
+- Detect outliers using the IQR method.
+- Generate visualizations and a findings report.
+- Save the cleaned hotel booking dataset.
 
 ##  Technologies Used
+
 - Python
 - Pandas
 - NumPy
@@ -23,108 +28,104 @@ The project also generates a competitive market positioning report to identify a
 - Seaborn
 
 ##  Dataset
-**Input Dataset:** `automobile_cleaned.csv`
 
-The dataset contains automobile information such as:
-- Manufacturer
-- Horsepower
-- Price
-- Engine Size
-- Curb Weight
-- City MPG
-- Highway MPG
-- Combined MPG
-- Fuel Type
-- Body Style
-- Engine Type
-- Technical Specifications
+**Input Dataset:** `hotel_bookings.csv`
 
-## 📊 Tasks Performed
+The dataset contains hotel reservation information, including:
 
-### Task 1: Load the Preprocessed Dataset
-- Load the cleaned automobile dataset.
-- Display the first five records.
-- Check dataset dimensions, column names, and data types.
-- Convert required columns into numeric format.
-- Remove records with missing analysis values.
+- Hotel
+- Is Canceled
+- Lead Time
+- Arrival Date
+- Country
+- Adults
+- Children
+- Babies
+- Stays in Weekend Nights
+- Stays in Week Nights
+- ADR (Average Daily Rate)
+- Agent
+- Company
+- Is Repeated Guest
 
-### Task 2: Horsepower vs Price Analysis
-- Visualize the relationship between horsepower and automobile price.
-- Use a scatter plot.
-- Differentiate fuel types using colors.
+##  Tasks Performed
 
-### Task 3: Engine Size vs City MPG Analysis
-- Analyze the relationship between engine size and city fuel efficiency.
-- Use a scatter plot categorized by fuel type.
+### Task 1: Dataset Exploration
+- Load the hotel booking dataset.
+- Display the first and last five records.
+- Check dataset dimensions and column names.
+- Identify data types and dataset information.
+- Generate descriptive statistics.
+- Analyze cancellation and repeated guest status.
+- Study lead time distribution using a histogram.
 
-### Task 4: Price Distribution Across Body Styles
-- Compare automobile prices across different body styles.
-- Use a box plot.
-- Calculate average prices for each body style.
+### Task 2: Data Cleaning
+- Identify missing values and their percentages.
+- Replace missing country, agent, and company values with `Unknown`.
+- Replace missing children values with `0`.
+- Identify and remove duplicate records.
+- Check invalid cancellation and repeated guest values.
+- Check negative lead time, stay-night, and ADR values.
+- Replace negative ADR values with NaN.
 
-### Task 5: Fuel Type and Engine Type Pricing Analysis
-- Compare average automobile prices by fuel type and engine type.
-- Use a grouped bar chart.
-- Generate a pricing summary using a pivot table.
+### Task 3: Feature Engineering
+Create two new features:
 
-### Task 6: Technical Specification Correlation Heatmap
-- Calculate Pearson correlation between numerical features.
-- Analyze relationships between technical specifications and price.
-- Visualize correlations using a heatmap.
+1. **Total Stay Duration**
+   - Sum of weekend nights and weekday nights.
 
-### Task 7: Brand-Level Market Positioning Analysis
-- Calculate average price, horsepower, and combined MPG for each manufacturer.
-- Rank manufacturers based on average price.
-- Identify the most expensive and most affordable average-price brands.
+2. **Total Guests**
+   - Sum of adults, children, and babies.
 
-### Task 8: Performance vs Fuel Efficiency Analysis
-- Analyze horsepower against combined MPG.
-- Use a bubble scatter plot.
-- Represent vehicle weight using bubble size.
-- Differentiate fuel types using colors.
+### Task 4: Reservation Analytics
+- Calculate total reservations.
+- Identify canceled and non-canceled reservations.
+- Calculate overall cancellation percentage.
+- Compare cancellation percentages between hotel types.
+- Analyze booking patterns.
+- Group reservations by lead time:
+  - 0–30 Days
+  - 31–90 Days
+  - 91–180 Days
+  - 181–365 Days
+  - Above 365 Days
+- Visualize cancellation patterns using bar charts.
 
-### Task 9: Competitive Market Positioning Report
-Analyze:
-- Pricing Analysis
-- Engine Performance
-- Fuel Efficiency
-- Technical Specifications
-- Brand Positioning
-- Performance Trade-Offs
-- Market Opportunities
-
-Generate a text report containing the analysis results and business recommendations.
+### Task 5: Outlier Detection Using IQR
+- Apply the Interquartile Range (IQR) method.
+- Detect outliers in lead time.
+- Detect outliers in ADR.
+- Calculate Q1, Q3, IQR, lower bound, and upper bound.
+- Generate an outlier detection summary.
+- Visualize outliers using box plots.
+- Save outlier results into a CSV file.
 
 ##  Visualizations Generated
 
-A total of **7 visualization charts** are generated:
+A total of **5 visualization charts** are generated:
 
-1. Horsepower vs Automobile Price – Scatter Plot
-2. Engine Size vs City MPG – Scatter Plot
-3. Price Distribution Across Body Styles – Box Plot
-4. Average Price by Fuel Type and Engine Type – Grouped Bar Chart
-5. Technical Specification Correlation – Heatmap
-6. Average Automobile Price by Manufacturer – Bar Chart
-7. Performance vs Fuel Efficiency – Bubble Scatter Plot
+1. Lead Time Distribution – Histogram
+2. Cancellation Percentage by Hotel Type – Bar Chart
+3. Cancellation Percentage by Lead Time – Bar Chart
+4. Lead Time Outlier Detection – Box Plot
+5. ADR Outlier Detection – Box Plot
 
 ##  Project Structure
-
 ```text
-WEEK-12/
+WEEK-13/
 │
-├── automobile_cleaned.csv
-├── Week12_Automobile_Analysis.py
+├── hotel_bookings.csv
+├── Week13_Hotel_Analysis.py
 │
-├── Week12_Charts/
-│   ├── task2_horsepower_vs_price.png
-│   ├── task3_engine_size_vs_city_mpg.png
-│   ├── task4_price_by_body_style.png
-│   ├── task5_fuel_engine_pricing.png
-│   ├── task6_correlation_heatmap.png
-│   ├── task7_brand_positioning.png
-│   └── task8_performance_fuel_efficiency.png
+├── lead_time_distribution.png
+├── cancellation_by_hotel.png
+├── cancellation_by_lead_time.png
+├── lead_time_outliers.png
+├── adr_outliers.png
 │
-└── Week12_Market_Positioning_Report.txt
+├── hotel_outlier_results.csv
+├── hotel_bookings_cleaned.csv
+└── Week13_Findings_Report.txt
 ```
 
 ##  How to Run the Project
@@ -137,31 +138,37 @@ pip install pandas numpy matplotlib seaborn
 
 ### 2. Place the Dataset
 
-Keep `automobile_cleaned.csv` in the same directory as the Python script.
+Keep `hotel_bookings.csv` in the same directory as the Python script.
 
 ### 3. Run the Python Program
 
 ```bash
-python Week12_Automobile_Analysis.py
+python Week13_Hotel_Analysis.py
 ```
 
 ### 4. View Generated Outputs
 
 After successful execution:
-- Seven charts will be saved inside the `Week12_Charts` folder.
-- The market positioning report will be saved as `Week12_Market_Positioning_Report.txt`.
+
+- Five visualization charts will be generated.
+- `hotel_outlier_results.csv` will contain outlier detection results.
+- `hotel_bookings_cleaned.csv` will contain the cleaned dataset with newly engineered features.
+- `Week13_Findings_Report.txt` will contain the findings and recommendations.
 
 ##  Expected Outcome
 
-- Understand automobile performance and pricing relationships.
-- Identify fuel efficiency patterns.
-- Compare manufacturers and automobile categories.
-- Understand technical specification correlations.
-- Identify performance and pricing trade-offs.
-- Generate data-driven market positioning recommendations.
+- Understand hotel booking demand patterns.
+- Identify missing and duplicate records.
+- Analyze reservation cancellation behavior.
+- Understand the relationship between lead time and cancellations.
+- Calculate total stay duration and total guests.
+- Identify unusual lead time and ADR values.
+- Generate useful hotel reservation insights.
 
 ##  Conclusion
 
-This project demonstrates how Python-based data visualization and statistical analysis can be used to understand automobile performance, fuel efficiency, pricing strategies, and competitive market positioning.
+This project demonstrates how Python-based data analysis and visualization techniques can be used to understand hotel booking demand, improve data quality, analyze reservation cancellations, and identify outliers.
 
-**WEEK 12 PROJECT COMPLETED SUCCESSFULLY!** 
+The analysis helps understand customer booking patterns and provides useful insights for improving hotel booking policies and room allocation.
+
+**WEEK 13 ASSIGNMENT COMPLETED SUCCESSFULLY!** 
